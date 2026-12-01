@@ -8,24 +8,36 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Reflection;
+using System.Security.Policy;
 
 namespace CilentRegSystem
 {
     public partial class Form1 : Form
     {
-        private string appPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Clients.mdf");
+        private readonly string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=" + System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Clients.mdf") + ";Integrated Security = True";
 
-        private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=" + System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Clients.mdf") + ";Integrated Security = True";
+        BindingSource clientsBindingSource = new BindingSource();
 
+        public Client client;
         public Form1()
         {
             InitializeComponent();
+            LoadClients();
         }
+
+        private void LoadClients()
+        {
+            var clients = Client.LoadAllClients(connectionString);
+            clientsBindingSource.DataSource = clients;
+            ClientDataDisplay.DataSource = clientsBindingSource;
+        }
+
+
 
         private void clientBindingNavigatorSaveItem_Click(object sender, EventArgs e)
         {
             this.Validate();
-            this.clientBindingSource.EndEdit();
+            this.clientsBindingSource.EndEdit();
             this.tableAdapterManager.UpdateAll(this.clientsDataSet);
 
         }
@@ -50,7 +62,26 @@ namespace CilentRegSystem
 
         private void addBtn_Click(object sender, EventArgs e)
         {
+            bool clientExists = Client.ClientExists(fNameTBox.Text, lNameTBox.Text, addressTBox.Text, pNumTBox.Text, emailTBox.Text, connectionString);
 
+            if (clientExists)
+            {
+                MessageBox.Show("A client with the same details already exists.");
+                return;
+            }
+            else
+            {
+                var client = new Client(0, fNameTBox.Text, lNameTBox.Text, addressTBox.Text, pNumTBox.Text, emailTBox.Text);
+                Client.AddClient(client, connectionString);
+                LoadClients();
+            }
+
+            
+        }
+
+        private void EditClient()
+        {
+            
         }
     }
 }

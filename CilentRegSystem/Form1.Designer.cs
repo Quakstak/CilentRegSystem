@@ -58,20 +58,13 @@
             this.emailTBox = new System.Windows.Forms.TextBox();
             this.clientTableAdapter = new CilentRegSystem.ClientsDataSetTableAdapters.ClientTableAdapter();
             this.tableAdapterManager = new CilentRegSystem.ClientsDataSetTableAdapters.TableAdapterManager();
-            this.clientDataGridView = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.FilePath = new System.Windows.Forms.Label();
+            this.ClientDataDisplay = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clientDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).BeginInit();
             this.SuspendLayout();
             // 
             // clientBindingNavigator
@@ -202,7 +195,7 @@
             // 
             // addBtn
             // 
-            this.addBtn.Location = new System.Drawing.Point(1250, 244);
+            this.addBtn.Location = new System.Drawing.Point(885, 244);
             this.addBtn.Name = "addBtn";
             this.addBtn.Size = new System.Drawing.Size(75, 30);
             this.addBtn.TabIndex = 2;
@@ -213,7 +206,7 @@
             // fNameLbl
             // 
             this.fNameLbl.AutoSize = true;
-            this.fNameLbl.Location = new System.Drawing.Point(1150, 40);
+            this.fNameLbl.Location = new System.Drawing.Point(785, 40);
             this.fNameLbl.Name = "fNameLbl";
             this.fNameLbl.Size = new System.Drawing.Size(86, 20);
             this.fNameLbl.TabIndex = 3;
@@ -221,7 +214,7 @@
             // 
             // fNameTBox
             // 
-            this.fNameTBox.Location = new System.Drawing.Point(1250, 40);
+            this.fNameTBox.Location = new System.Drawing.Point(885, 40);
             this.fNameTBox.Name = "fNameTBox";
             this.fNameTBox.Size = new System.Drawing.Size(100, 26);
             this.fNameTBox.TabIndex = 4;
@@ -239,7 +232,7 @@
             // lNameLbl
             // 
             this.lNameLbl.AutoSize = true;
-            this.lNameLbl.Location = new System.Drawing.Point(1150, 80);
+            this.lNameLbl.Location = new System.Drawing.Point(785, 80);
             this.lNameLbl.Name = "lNameLbl";
             this.lNameLbl.Size = new System.Drawing.Size(86, 20);
             this.lNameLbl.TabIndex = 6;
@@ -248,7 +241,7 @@
             // addressLbl
             // 
             this.addressLbl.AutoSize = true;
-            this.addressLbl.Location = new System.Drawing.Point(1168, 120);
+            this.addressLbl.Location = new System.Drawing.Point(803, 120);
             this.addressLbl.Name = "addressLbl";
             this.addressLbl.Size = new System.Drawing.Size(68, 20);
             this.addressLbl.TabIndex = 7;
@@ -257,7 +250,7 @@
             // phoneNumLbl
             // 
             this.phoneNumLbl.AutoSize = true;
-            this.phoneNumLbl.Location = new System.Drawing.Point(1121, 160);
+            this.phoneNumLbl.Location = new System.Drawing.Point(756, 160);
             this.phoneNumLbl.Name = "phoneNumLbl";
             this.phoneNumLbl.Size = new System.Drawing.Size(115, 20);
             this.phoneNumLbl.TabIndex = 8;
@@ -266,7 +259,7 @@
             // emailLbl
             // 
             this.emailLbl.AutoSize = true;
-            this.emailLbl.Location = new System.Drawing.Point(1188, 200);
+            this.emailLbl.Location = new System.Drawing.Point(823, 200);
             this.emailLbl.Name = "emailLbl";
             this.emailLbl.Size = new System.Drawing.Size(48, 20);
             this.emailLbl.TabIndex = 9;
@@ -274,28 +267,28 @@
             // 
             // lNameTBox
             // 
-            this.lNameTBox.Location = new System.Drawing.Point(1250, 80);
+            this.lNameTBox.Location = new System.Drawing.Point(885, 80);
             this.lNameTBox.Name = "lNameTBox";
             this.lNameTBox.Size = new System.Drawing.Size(100, 26);
             this.lNameTBox.TabIndex = 10;
             // 
             // addressTBox
             // 
-            this.addressTBox.Location = new System.Drawing.Point(1250, 120);
+            this.addressTBox.Location = new System.Drawing.Point(885, 120);
             this.addressTBox.Name = "addressTBox";
             this.addressTBox.Size = new System.Drawing.Size(100, 26);
             this.addressTBox.TabIndex = 11;
             // 
             // pNumTBox
             // 
-            this.pNumTBox.Location = new System.Drawing.Point(1250, 160);
+            this.pNumTBox.Location = new System.Drawing.Point(885, 160);
             this.pNumTBox.Name = "pNumTBox";
             this.pNumTBox.Size = new System.Drawing.Size(100, 26);
             this.pNumTBox.TabIndex = 12;
             // 
             // emailTBox
             // 
-            this.emailTBox.Location = new System.Drawing.Point(1250, 200);
+            this.emailTBox.Location = new System.Drawing.Point(885, 200);
             this.emailTBox.Name = "emailTBox";
             this.emailTBox.Size = new System.Drawing.Size(100, 26);
             this.emailTBox.TabIndex = 13;
@@ -310,83 +303,6 @@
             this.tableAdapterManager.ClientTableAdapter = this.clientTableAdapter;
             this.tableAdapterManager.UpdateOrder = CilentRegSystem.ClientsDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
             // 
-            // clientDataGridView
-            // 
-            this.clientDataGridView.AutoGenerateColumns = false;
-            this.clientDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.clientDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3,
-            this.dataGridViewTextBoxColumn4,
-            this.dataGridViewTextBoxColumn5,
-            this.dataGridViewTextBoxColumn6,
-            this.dataGridViewTextBoxColumn7});
-            this.clientDataGridView.DataSource = this.clientBindingSource;
-            this.clientDataGridView.Location = new System.Drawing.Point(22, 40);
-            this.clientDataGridView.Name = "clientDataGridView";
-            this.clientDataGridView.RowHeadersWidth = 62;
-            this.clientDataGridView.RowTemplate.Height = 28;
-            this.clientDataGridView.Size = new System.Drawing.Size(1053, 220);
-            this.clientDataGridView.TabIndex = 13;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.dataGridViewTextBoxColumn1.HeaderText = "Id";
-            this.dataGridViewTextBoxColumn1.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
-            this.dataGridViewTextBoxColumn1.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.DataPropertyName = "First Name";
-            this.dataGridViewTextBoxColumn2.HeaderText = "First Name";
-            this.dataGridViewTextBoxColumn2.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            this.dataGridViewTextBoxColumn2.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.DataPropertyName = "Last Name";
-            this.dataGridViewTextBoxColumn3.HeaderText = "Last Name";
-            this.dataGridViewTextBoxColumn3.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            this.dataGridViewTextBoxColumn3.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            this.dataGridViewTextBoxColumn4.DataPropertyName = "Address";
-            this.dataGridViewTextBoxColumn4.HeaderText = "Address";
-            this.dataGridViewTextBoxColumn4.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            this.dataGridViewTextBoxColumn4.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            this.dataGridViewTextBoxColumn5.DataPropertyName = "Phone Number";
-            this.dataGridViewTextBoxColumn5.HeaderText = "Phone Number";
-            this.dataGridViewTextBoxColumn5.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            this.dataGridViewTextBoxColumn5.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn6
-            // 
-            this.dataGridViewTextBoxColumn6.DataPropertyName = "Email";
-            this.dataGridViewTextBoxColumn6.HeaderText = "Email";
-            this.dataGridViewTextBoxColumn6.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
-            this.dataGridViewTextBoxColumn6.Width = 150;
-            // 
-            // dataGridViewTextBoxColumn7
-            // 
-            this.dataGridViewTextBoxColumn7.DataPropertyName = "Product Category";
-            this.dataGridViewTextBoxColumn7.HeaderText = "Product Category";
-            this.dataGridViewTextBoxColumn7.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
-            this.dataGridViewTextBoxColumn7.Width = 150;
-            // 
             // FilePath
             // 
             this.FilePath.AutoSize = true;
@@ -396,13 +312,26 @@
             this.FilePath.TabIndex = 14;
             this.FilePath.Text = "First Name";
             // 
+            // ClientDataDisplay
+            // 
+            this.ClientDataDisplay.AllowUserToAddRows = false;
+            this.ClientDataDisplay.AllowUserToDeleteRows = false;
+            this.ClientDataDisplay.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.ClientDataDisplay.Location = new System.Drawing.Point(12, 40);
+            this.ClientDataDisplay.Name = "ClientDataDisplay";
+            this.ClientDataDisplay.ReadOnly = true;
+            this.ClientDataDisplay.RowHeadersWidth = 62;
+            this.ClientDataDisplay.RowTemplate.Height = 28;
+            this.ClientDataDisplay.Size = new System.Drawing.Size(729, 220);
+            this.ClientDataDisplay.TabIndex = 15;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1588, 519);
+            this.Controls.Add(this.ClientDataDisplay);
             this.Controls.Add(this.FilePath);
-            this.Controls.Add(this.clientDataGridView);
             this.Controls.Add(this.emailTBox);
             this.Controls.Add(this.pNumTBox);
             this.Controls.Add(this.addressTBox);
@@ -424,7 +353,7 @@
             this.clientBindingNavigator.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clientDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -460,15 +389,8 @@
         private System.Windows.Forms.TextBox addressTBox;
         private System.Windows.Forms.TextBox pNumTBox;
         private System.Windows.Forms.TextBox emailTBox;
-        private System.Windows.Forms.DataGridView clientDataGridView;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
         private System.Windows.Forms.Label FilePath;
+        private System.Windows.Forms.DataGridView ClientDataDisplay;
     }
 }
 
