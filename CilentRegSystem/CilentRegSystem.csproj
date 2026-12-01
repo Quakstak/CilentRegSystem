@@ -63,6 +63,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClientsDataSet.cs">
+      <DependentUpon>ClientsDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="ClientsDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
