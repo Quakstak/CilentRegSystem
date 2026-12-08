@@ -66,7 +66,12 @@ namespace CilentRegSystem
 
             if (clientExists)
             {
-                MessageBox.Show("A client with the same details already exists.");
+                DialogResult result = MessageBox.Show("A client with the same details already exists. Would you like to edit the existing client?", "Client Exists", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+                if (result == DialogResult.OK)
+                {
+                    // Edit the existing client
+                    EditClient();
+                }
                 return;
             }
             else
