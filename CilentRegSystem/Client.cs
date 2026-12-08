@@ -107,6 +107,22 @@ namespace CilentRegSystem
             }
         }
 
+        public static bool ClientExistsById(int clientId, string connectionString)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                // Implement the logic to check if the client exists in the database by Id
+                string selectQuery = "select count(*) from Client where Id = @Id";
+                using (var command = new SqlCommand(selectQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", clientId);
+                    int count = (int)command.ExecuteScalar();
+                    return count > 0;
+                }
+            }
+        }
+
         public static List<Client> LoadAllClients(string connectionString)
         {
             List<Client> clients = new List<Client>();

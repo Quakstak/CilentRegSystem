@@ -60,11 +60,31 @@
             this.tableAdapterManager = new CilentRegSystem.ClientsDataSetTableAdapters.TableAdapterManager();
             this.FilePath = new System.Windows.Forms.Label();
             this.ClientDataDisplay = new System.Windows.Forms.DataGridView();
+            this.editBtn = new System.Windows.Forms.Button();
+            this.deleteBtn = new System.Windows.Forms.Button();
+            this.addGroupBox = new System.Windows.Forms.GroupBox();
+            this.editGroupBox = new System.Windows.Forms.GroupBox();
+            this.fNameEditTBox = new System.Windows.Forms.TextBox();
+            this.closeEditBtn = new System.Windows.Forms.Button();
+            this.editEditButton = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.emailEditTBox = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.pNumEditTBox = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.addressEditTBox = new System.Windows.Forms.TextBox();
+            this.lNameEditTBox = new System.Windows.Forms.TextBox();
+            this.IDEditLbl = new System.Windows.Forms.Label();
+            this.idEditTBox = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).BeginInit();
+            this.addGroupBox.SuspendLayout();
+            this.editGroupBox.SuspendLayout();
             this.SuspendLayout();
             // 
             // clientBindingNavigator
@@ -195,7 +215,7 @@
             // 
             // addBtn
             // 
-            this.addBtn.Location = new System.Drawing.Point(885, 244);
+            this.addBtn.Location = new System.Drawing.Point(46, 225);
             this.addBtn.Name = "addBtn";
             this.addBtn.Size = new System.Drawing.Size(75, 30);
             this.addBtn.TabIndex = 2;
@@ -206,7 +226,7 @@
             // fNameLbl
             // 
             this.fNameLbl.AutoSize = true;
-            this.fNameLbl.Location = new System.Drawing.Point(785, 40);
+            this.fNameLbl.Location = new System.Drawing.Point(42, 25);
             this.fNameLbl.Name = "fNameLbl";
             this.fNameLbl.Size = new System.Drawing.Size(86, 20);
             this.fNameLbl.TabIndex = 3;
@@ -214,7 +234,7 @@
             // 
             // fNameTBox
             // 
-            this.fNameTBox.Location = new System.Drawing.Point(885, 40);
+            this.fNameTBox.Location = new System.Drawing.Point(142, 25);
             this.fNameTBox.Name = "fNameTBox";
             this.fNameTBox.Size = new System.Drawing.Size(100, 26);
             this.fNameTBox.TabIndex = 4;
@@ -232,7 +252,7 @@
             // lNameLbl
             // 
             this.lNameLbl.AutoSize = true;
-            this.lNameLbl.Location = new System.Drawing.Point(785, 80);
+            this.lNameLbl.Location = new System.Drawing.Point(42, 65);
             this.lNameLbl.Name = "lNameLbl";
             this.lNameLbl.Size = new System.Drawing.Size(86, 20);
             this.lNameLbl.TabIndex = 6;
@@ -241,7 +261,7 @@
             // addressLbl
             // 
             this.addressLbl.AutoSize = true;
-            this.addressLbl.Location = new System.Drawing.Point(803, 120);
+            this.addressLbl.Location = new System.Drawing.Point(60, 105);
             this.addressLbl.Name = "addressLbl";
             this.addressLbl.Size = new System.Drawing.Size(68, 20);
             this.addressLbl.TabIndex = 7;
@@ -250,7 +270,7 @@
             // phoneNumLbl
             // 
             this.phoneNumLbl.AutoSize = true;
-            this.phoneNumLbl.Location = new System.Drawing.Point(756, 160);
+            this.phoneNumLbl.Location = new System.Drawing.Point(13, 145);
             this.phoneNumLbl.Name = "phoneNumLbl";
             this.phoneNumLbl.Size = new System.Drawing.Size(115, 20);
             this.phoneNumLbl.TabIndex = 8;
@@ -259,7 +279,7 @@
             // emailLbl
             // 
             this.emailLbl.AutoSize = true;
-            this.emailLbl.Location = new System.Drawing.Point(823, 200);
+            this.emailLbl.Location = new System.Drawing.Point(80, 185);
             this.emailLbl.Name = "emailLbl";
             this.emailLbl.Size = new System.Drawing.Size(48, 20);
             this.emailLbl.TabIndex = 9;
@@ -267,28 +287,28 @@
             // 
             // lNameTBox
             // 
-            this.lNameTBox.Location = new System.Drawing.Point(885, 80);
+            this.lNameTBox.Location = new System.Drawing.Point(142, 65);
             this.lNameTBox.Name = "lNameTBox";
             this.lNameTBox.Size = new System.Drawing.Size(100, 26);
             this.lNameTBox.TabIndex = 10;
             // 
             // addressTBox
             // 
-            this.addressTBox.Location = new System.Drawing.Point(885, 120);
+            this.addressTBox.Location = new System.Drawing.Point(142, 105);
             this.addressTBox.Name = "addressTBox";
             this.addressTBox.Size = new System.Drawing.Size(100, 26);
             this.addressTBox.TabIndex = 11;
             // 
             // pNumTBox
             // 
-            this.pNumTBox.Location = new System.Drawing.Point(885, 160);
+            this.pNumTBox.Location = new System.Drawing.Point(142, 145);
             this.pNumTBox.Name = "pNumTBox";
             this.pNumTBox.Size = new System.Drawing.Size(100, 26);
             this.pNumTBox.TabIndex = 12;
             // 
             // emailTBox
             // 
-            this.emailTBox.Location = new System.Drawing.Point(885, 200);
+            this.emailTBox.Location = new System.Drawing.Point(142, 185);
             this.emailTBox.Name = "emailTBox";
             this.emailTBox.Size = new System.Drawing.Size(100, 26);
             this.emailTBox.TabIndex = 13;
@@ -325,25 +345,196 @@
             this.ClientDataDisplay.Size = new System.Drawing.Size(729, 220);
             this.ClientDataDisplay.TabIndex = 15;
             // 
+            // editBtn
+            // 
+            this.editBtn.Location = new System.Drawing.Point(127, 225);
+            this.editBtn.Name = "editBtn";
+            this.editBtn.Size = new System.Drawing.Size(75, 30);
+            this.editBtn.TabIndex = 16;
+            this.editBtn.Text = "Edit";
+            this.editBtn.UseVisualStyleBackColor = true;
+            this.editBtn.Click += new System.EventHandler(this.editBtn_Click);
+            // 
+            // deleteBtn
+            // 
+            this.deleteBtn.Location = new System.Drawing.Point(208, 225);
+            this.deleteBtn.Name = "deleteBtn";
+            this.deleteBtn.Size = new System.Drawing.Size(75, 30);
+            this.deleteBtn.TabIndex = 17;
+            this.deleteBtn.Text = "Delete";
+            this.deleteBtn.UseVisualStyleBackColor = true;
+            this.deleteBtn.Click += new System.EventHandler(this.deleteBtn_Click);
+            // 
+            // addGroupBox
+            // 
+            this.addGroupBox.Controls.Add(this.fNameTBox);
+            this.addGroupBox.Controls.Add(this.deleteBtn);
+            this.addGroupBox.Controls.Add(this.addBtn);
+            this.addGroupBox.Controls.Add(this.editBtn);
+            this.addGroupBox.Controls.Add(this.fNameLbl);
+            this.addGroupBox.Controls.Add(this.lNameLbl);
+            this.addGroupBox.Controls.Add(this.addressLbl);
+            this.addGroupBox.Controls.Add(this.emailTBox);
+            this.addGroupBox.Controls.Add(this.phoneNumLbl);
+            this.addGroupBox.Controls.Add(this.pNumTBox);
+            this.addGroupBox.Controls.Add(this.emailLbl);
+            this.addGroupBox.Controls.Add(this.addressTBox);
+            this.addGroupBox.Controls.Add(this.lNameTBox);
+            this.addGroupBox.Location = new System.Drawing.Point(757, 22);
+            this.addGroupBox.Name = "addGroupBox";
+            this.addGroupBox.Size = new System.Drawing.Size(308, 272);
+            this.addGroupBox.TabIndex = 18;
+            this.addGroupBox.TabStop = false;
+            // 
+            // editGroupBox
+            // 
+            this.editGroupBox.Controls.Add(this.idEditTBox);
+            this.editGroupBox.Controls.Add(this.IDEditLbl);
+            this.editGroupBox.Controls.Add(this.fNameEditTBox);
+            this.editGroupBox.Controls.Add(this.closeEditBtn);
+            this.editGroupBox.Controls.Add(this.editEditButton);
+            this.editGroupBox.Controls.Add(this.label1);
+            this.editGroupBox.Controls.Add(this.label2);
+            this.editGroupBox.Controls.Add(this.label3);
+            this.editGroupBox.Controls.Add(this.emailEditTBox);
+            this.editGroupBox.Controls.Add(this.label4);
+            this.editGroupBox.Controls.Add(this.pNumEditTBox);
+            this.editGroupBox.Controls.Add(this.label5);
+            this.editGroupBox.Controls.Add(this.addressEditTBox);
+            this.editGroupBox.Controls.Add(this.lNameEditTBox);
+            this.editGroupBox.Location = new System.Drawing.Point(757, 12);
+            this.editGroupBox.Name = "editGroupBox";
+            this.editGroupBox.Size = new System.Drawing.Size(308, 322);
+            this.editGroupBox.TabIndex = 19;
+            this.editGroupBox.TabStop = false;
+            this.editGroupBox.Visible = false;
+            // 
+            // fNameEditTBox
+            // 
+            this.fNameEditTBox.Location = new System.Drawing.Point(142, 72);
+            this.fNameEditTBox.Name = "fNameEditTBox";
+            this.fNameEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.fNameEditTBox.TabIndex = 4;
+            // 
+            // closeEditBtn
+            // 
+            this.closeEditBtn.Location = new System.Drawing.Point(145, 272);
+            this.closeEditBtn.Name = "closeEditBtn";
+            this.closeEditBtn.Size = new System.Drawing.Size(75, 30);
+            this.closeEditBtn.TabIndex = 17;
+            this.closeEditBtn.Text = "Close";
+            this.closeEditBtn.UseVisualStyleBackColor = true;
+            this.closeEditBtn.Click += new System.EventHandler(this.closeEditBtn_Click);
+            // 
+            // editEditButton
+            // 
+            this.editEditButton.Location = new System.Drawing.Point(64, 272);
+            this.editEditButton.Name = "editEditButton";
+            this.editEditButton.Size = new System.Drawing.Size(75, 30);
+            this.editEditButton.TabIndex = 16;
+            this.editEditButton.Text = "Edit";
+            this.editEditButton.UseVisualStyleBackColor = true;
+            this.editEditButton.Click += new System.EventHandler(this.editEditButton_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(42, 72);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(86, 20);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "First Name";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(42, 112);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(86, 20);
+            this.label2.TabIndex = 6;
+            this.label2.Text = "Last Name";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(60, 152);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(68, 20);
+            this.label3.TabIndex = 7;
+            this.label3.Text = "Address";
+            // 
+            // emailEditTBox
+            // 
+            this.emailEditTBox.Location = new System.Drawing.Point(142, 232);
+            this.emailEditTBox.Name = "emailEditTBox";
+            this.emailEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.emailEditTBox.TabIndex = 13;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(13, 192);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(115, 20);
+            this.label4.TabIndex = 8;
+            this.label4.Text = "Phone Number";
+            // 
+            // pNumEditTBox
+            // 
+            this.pNumEditTBox.Location = new System.Drawing.Point(142, 192);
+            this.pNumEditTBox.Name = "pNumEditTBox";
+            this.pNumEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.pNumEditTBox.TabIndex = 12;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(80, 232);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(48, 20);
+            this.label5.TabIndex = 9;
+            this.label5.Text = "Email";
+            // 
+            // addressEditTBox
+            // 
+            this.addressEditTBox.Location = new System.Drawing.Point(142, 152);
+            this.addressEditTBox.Name = "addressEditTBox";
+            this.addressEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.addressEditTBox.TabIndex = 11;
+            // 
+            // lNameEditTBox
+            // 
+            this.lNameEditTBox.Location = new System.Drawing.Point(142, 112);
+            this.lNameEditTBox.Name = "lNameEditTBox";
+            this.lNameEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.lNameEditTBox.TabIndex = 10;
+            // 
+            // IDEditLbl
+            // 
+            this.IDEditLbl.AutoSize = true;
+            this.IDEditLbl.Location = new System.Drawing.Point(102, 32);
+            this.IDEditLbl.Name = "IDEditLbl";
+            this.IDEditLbl.Size = new System.Drawing.Size(26, 20);
+            this.IDEditLbl.TabIndex = 18;
+            this.IDEditLbl.Text = "ID";
+            // 
+            // idEditTBox
+            // 
+            this.idEditTBox.Location = new System.Drawing.Point(142, 32);
+            this.idEditTBox.Name = "idEditTBox";
+            this.idEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.idEditTBox.TabIndex = 19;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1588, 519);
+            this.Controls.Add(this.editGroupBox);
+            this.Controls.Add(this.addGroupBox);
             this.Controls.Add(this.ClientDataDisplay);
             this.Controls.Add(this.FilePath);
-            this.Controls.Add(this.emailTBox);
-            this.Controls.Add(this.pNumTBox);
-            this.Controls.Add(this.addressTBox);
-            this.Controls.Add(this.lNameTBox);
-            this.Controls.Add(this.emailLbl);
-            this.Controls.Add(this.phoneNumLbl);
-            this.Controls.Add(this.addressLbl);
-            this.Controls.Add(this.lNameLbl);
             this.Controls.Add(this.clrBtn);
-            this.Controls.Add(this.fNameTBox);
-            this.Controls.Add(this.fNameLbl);
-            this.Controls.Add(this.addBtn);
             this.Controls.Add(this.clientBindingNavigator);
             this.Name = "Form1";
             this.Text = "Form1";
@@ -354,6 +545,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).EndInit();
+            this.addGroupBox.ResumeLayout(false);
+            this.addGroupBox.PerformLayout();
+            this.editGroupBox.ResumeLayout(false);
+            this.editGroupBox.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -391,6 +586,24 @@
         private System.Windows.Forms.TextBox emailTBox;
         private System.Windows.Forms.Label FilePath;
         private System.Windows.Forms.DataGridView ClientDataDisplay;
+        private System.Windows.Forms.Button editBtn;
+        private System.Windows.Forms.Button deleteBtn;
+        private System.Windows.Forms.GroupBox addGroupBox;
+        private System.Windows.Forms.GroupBox editGroupBox;
+        private System.Windows.Forms.TextBox fNameEditTBox;
+        private System.Windows.Forms.Button closeEditBtn;
+        private System.Windows.Forms.Button editEditButton;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox emailEditTBox;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox pNumEditTBox;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox addressEditTBox;
+        private System.Windows.Forms.TextBox lNameEditTBox;
+        private System.Windows.Forms.TextBox idEditTBox;
+        private System.Windows.Forms.Label IDEditLbl;
     }
 }
 
