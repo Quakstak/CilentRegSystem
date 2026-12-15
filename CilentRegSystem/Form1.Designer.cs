@@ -32,7 +32,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.clientBindingNavigator = new System.Windows.Forms.BindingNavigator(this.components);
             this.clientBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.clientsDataSet = new CilentRegSystem.ClientsDataSet();
             this.bindingNavigatorCountItem = new System.Windows.Forms.ToolStripLabel();
             this.bindingNavigatorDeleteItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorMoveFirstItem = new System.Windows.Forms.ToolStripButton();
@@ -61,6 +60,7 @@
             this.editBtn = new System.Windows.Forms.Button();
             this.deleteBtn = new System.Windows.Forms.Button();
             this.addGroupBox = new System.Windows.Forms.GroupBox();
+            this.pCategoryComboBox = new System.Windows.Forms.ComboBox();
             this.editGroupBox = new System.Windows.Forms.GroupBox();
             this.label6 = new System.Windows.Forms.Label();
             this.idEditTBox = new System.Windows.Forms.TextBox();
@@ -77,10 +77,12 @@
             this.label5 = new System.Windows.Forms.Label();
             this.addressEditTBox = new System.Windows.Forms.TextBox();
             this.lNameEditTBox = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.pCategoryEditComboBox = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).BeginInit();
             this.addGroupBox.SuspendLayout();
             this.editGroupBox.SuspendLayout();
@@ -112,19 +114,13 @@
             this.clientBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.clientBindingNavigator.Name = "clientBindingNavigator";
             this.clientBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
-            this.clientBindingNavigator.Size = new System.Drawing.Size(1588, 33);
+            this.clientBindingNavigator.Size = new System.Drawing.Size(1588, 38);
             this.clientBindingNavigator.TabIndex = 0;
             this.clientBindingNavigator.Text = "bindingNavigator1";
             // 
             // clientBindingSource
             // 
             this.clientBindingSource.DataMember = "Client";
-            this.clientBindingSource.DataSource = this.clientsDataSet;
-            // 
-            // clientsDataSet
-            // 
-            this.clientsDataSet.DataSetName = "ClientsDataSet";
-            this.clientsDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // bindingNavigatorCountItem
             // 
@@ -139,7 +135,7 @@
             this.bindingNavigatorDeleteItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorDeleteItem.Image")));
             this.bindingNavigatorDeleteItem.Name = "bindingNavigatorDeleteItem";
             this.bindingNavigatorDeleteItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorDeleteItem.Size = new System.Drawing.Size(34, 28);
+            this.bindingNavigatorDeleteItem.Size = new System.Drawing.Size(34, 33);
             this.bindingNavigatorDeleteItem.Text = "Delete";
             // 
             // bindingNavigatorMoveFirstItem
@@ -213,7 +209,7 @@
             // 
             // addBtn
             // 
-            this.addBtn.Location = new System.Drawing.Point(24, 229);
+            this.addBtn.Location = new System.Drawing.Point(24, 269);
             this.addBtn.Name = "addBtn";
             this.addBtn.Size = new System.Drawing.Size(75, 30);
             this.addBtn.TabIndex = 2;
@@ -335,7 +331,7 @@
             // 
             // editBtn
             // 
-            this.editBtn.Location = new System.Drawing.Point(105, 229);
+            this.editBtn.Location = new System.Drawing.Point(105, 269);
             this.editBtn.Name = "editBtn";
             this.editBtn.Size = new System.Drawing.Size(75, 30);
             this.editBtn.TabIndex = 16;
@@ -345,7 +341,7 @@
             // 
             // deleteBtn
             // 
-            this.deleteBtn.Location = new System.Drawing.Point(186, 229);
+            this.deleteBtn.Location = new System.Drawing.Point(186, 269);
             this.deleteBtn.Name = "deleteBtn";
             this.deleteBtn.Size = new System.Drawing.Size(75, 30);
             this.deleteBtn.TabIndex = 17;
@@ -355,6 +351,8 @@
             // 
             // addGroupBox
             // 
+            this.addGroupBox.Controls.Add(this.label7);
+            this.addGroupBox.Controls.Add(this.pCategoryComboBox);
             this.addGroupBox.Controls.Add(this.fNameTBox);
             this.addGroupBox.Controls.Add(this.deleteBtn);
             this.addGroupBox.Controls.Add(this.addBtn);
@@ -370,12 +368,27 @@
             this.addGroupBox.Controls.Add(this.lNameTBox);
             this.addGroupBox.Location = new System.Drawing.Point(757, 22);
             this.addGroupBox.Name = "addGroupBox";
-            this.addGroupBox.Size = new System.Drawing.Size(283, 272);
+            this.addGroupBox.Size = new System.Drawing.Size(283, 322);
             this.addGroupBox.TabIndex = 18;
             this.addGroupBox.TabStop = false;
+            this.addGroupBox.Text = "Add New Entry";
+            // 
+            // pCategoryComboBox
+            // 
+            this.pCategoryComboBox.FormattingEnabled = true;
+            this.pCategoryComboBox.Items.AddRange(new object[] {
+            "Client",
+            "Admin"});
+            this.pCategoryComboBox.Location = new System.Drawing.Point(142, 225);
+            this.pCategoryComboBox.Name = "pCategoryComboBox";
+            this.pCategoryComboBox.Size = new System.Drawing.Size(100, 28);
+            this.pCategoryComboBox.TabIndex = 21;
+            this.pCategoryComboBox.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
             // 
             // editGroupBox
             // 
+            this.editGroupBox.Controls.Add(this.label8);
+            this.editGroupBox.Controls.Add(this.pCategoryEditComboBox);
             this.editGroupBox.Controls.Add(this.label6);
             this.editGroupBox.Controls.Add(this.idEditTBox);
             this.editGroupBox.Controls.Add(this.IDEditLbl);
@@ -393,9 +406,10 @@
             this.editGroupBox.Controls.Add(this.lNameEditTBox);
             this.editGroupBox.Location = new System.Drawing.Point(757, 12);
             this.editGroupBox.Name = "editGroupBox";
-            this.editGroupBox.Size = new System.Drawing.Size(283, 359);
+            this.editGroupBox.Size = new System.Drawing.Size(283, 400);
             this.editGroupBox.TabIndex = 19;
             this.editGroupBox.TabStop = false;
+            this.editGroupBox.Text = "Edit Existing Entry";
             this.editGroupBox.Visible = false;
             this.editGroupBox.Enter += new System.EventHandler(this.editGroupBox_Enter);
             // 
@@ -434,7 +448,7 @@
             // 
             // closeEditBtn
             // 
-            this.closeEditBtn.Location = new System.Drawing.Point(145, 314);
+            this.closeEditBtn.Location = new System.Drawing.Point(145, 359);
             this.closeEditBtn.Name = "closeEditBtn";
             this.closeEditBtn.Size = new System.Drawing.Size(75, 30);
             this.closeEditBtn.TabIndex = 17;
@@ -444,7 +458,7 @@
             // 
             // editEditButton
             // 
-            this.editEditButton.Location = new System.Drawing.Point(64, 314);
+            this.editEditButton.Location = new System.Drawing.Point(64, 359);
             this.editEditButton.Name = "editEditButton";
             this.editEditButton.Size = new System.Drawing.Size(75, 30);
             this.editEditButton.TabIndex = 16;
@@ -525,6 +539,35 @@
             this.lNameEditTBox.Size = new System.Drawing.Size(100, 26);
             this.lNameEditTBox.TabIndex = 10;
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(37, 225);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(91, 20);
+            this.label7.TabIndex = 22;
+            this.label7.Text = "P. Category";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(37, 314);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(91, 20);
+            this.label8.TabIndex = 24;
+            this.label8.Text = "P. Category";
+            // 
+            // pCategoryEditComboBox
+            // 
+            this.pCategoryEditComboBox.FormattingEnabled = true;
+            this.pCategoryEditComboBox.Items.AddRange(new object[] {
+            "Client",
+            "Admin"});
+            this.pCategoryEditComboBox.Location = new System.Drawing.Point(142, 314);
+            this.pCategoryEditComboBox.Name = "pCategoryEditComboBox";
+            this.pCategoryEditComboBox.Size = new System.Drawing.Size(100, 28);
+            this.pCategoryEditComboBox.TabIndex = 23;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -555,7 +598,6 @@
 
         #endregion
 
-        private ClientsDataSet clientsDataSet;
         private System.Windows.Forms.BindingSource clientBindingSource;
         private System.Windows.Forms.BindingNavigator clientBindingNavigator;
         private System.Windows.Forms.ToolStripLabel bindingNavigatorCountItem;
@@ -602,6 +644,10 @@
         private System.Windows.Forms.TextBox idEditTBox;
         private System.Windows.Forms.Label IDEditLbl;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.ComboBox pCategoryComboBox;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.ComboBox pCategoryEditComboBox;
     }
 }
 

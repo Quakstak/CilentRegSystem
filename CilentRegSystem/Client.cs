@@ -15,8 +15,9 @@ namespace CilentRegSystem
         public string Address { get; set; }
         public string Phone_number { get; set; }
         public string Email { get; set; }
+        public string Product_Category { get; set; }
 
-        public Client(int id, string firstName, string lastName, string address, string phone_number, string email)
+        public Client(int id, string firstName, string lastName, string address, string phone_number, string email, string product_Category)
         {
             Id = id;
             FirstName = firstName;
@@ -24,6 +25,7 @@ namespace CilentRegSystem
             Address = address;
             Phone_number = phone_number;
             Email = email;
+            Product_Category = product_Category;
         }
 
         public static void AddClient(Client client, string connectionString)
@@ -32,7 +34,7 @@ namespace CilentRegSystem
             {
                 connection.Open();
                 // Implement the logic to add the client to the database
-                string insertQuery = "insert into Client ([First Name], [Last Name], Address, [Phone Number], Email) values (@FirstName, @LastName, @Address, @Phone_number, @Email)";
+                string insertQuery = "insert into Client ([First Name], [Last Name], Address, [Phone Number], Email, [Product Category]) values (@FirstName, @LastName, @Address, @Phone_number, @Email, @Product_Category)";
                 using (var command = new SqlCommand(insertQuery, connection))
                 {
                     command.Parameters.AddWithValue("@FirstName", client.FirstName);
@@ -40,6 +42,7 @@ namespace CilentRegSystem
                     command.Parameters.AddWithValue("@Address", client.Address);
                     command.Parameters.AddWithValue("@Phone_number", client.Phone_number);
                     command.Parameters.AddWithValue("@Email", client.Email);
+                    command.Parameters.AddWithValue("@Product_Category", client.Product_Category);
                     command.ExecuteNonQuery();
                 }
             }
@@ -66,7 +69,7 @@ namespace CilentRegSystem
             {
                 connection.Open();
                 // Implement the logic to update the client in the database
-                string updateQuery = "update Client set [First Name] = @FirstName, [Last Name] = @LastName, Address = @Address, [Phone Number] = @Phone_number, Email = @Email where Id = @Id";
+                string updateQuery = "update Client set [First Name] = @FirstName, [Last Name] = @LastName, Address = @Address, [Phone Number] = @Phone_number, Email = @Email, [Product Category] = @Product_Category where Id = @Id";
                 using (var command = new SqlCommand(updateQuery, connection))
                 {
                     command.Parameters.AddWithValue("@Id", client.Id);
@@ -75,6 +78,7 @@ namespace CilentRegSystem
                     command.Parameters.AddWithValue("@Address", client.Address);
                     command.Parameters.AddWithValue("@Phone_number", client.Phone_number);
                     command.Parameters.AddWithValue("@Email", client.Email);
+                    command.Parameters.AddWithValue("@Product_Category", client.Product_Category);
                     command.ExecuteNonQuery();
                 }
             }
@@ -131,7 +135,7 @@ namespace CilentRegSystem
             {
                 connection.Open();
                 // Implement the logic to load all clients from the database
-                string selectQuery = "select Id, [First Name], [Last Name], Address, [Phone Number], Email from Client";
+                string selectQuery = "select Id, [First Name], [Last Name], Address, [Phone Number], Email, [Product Category] from Client";
                 using (var command = new SqlCommand(selectQuery, connection))
                 using (var reader = command.ExecuteReader())
                 {
@@ -143,7 +147,8 @@ namespace CilentRegSystem
                         string address = reader.GetString(3);
                         string phone_number = reader.GetString(4);
                         string email = reader.GetString(5);
-                        clients.Add(new Client(id, firstName, lastName, address, phone_number, email));
+                        string product_Category = reader.GetString(6);
+                        clients.Add(new Client(id, firstName, lastName, address, phone_number, email, product_Category));
                     }
                 }
             }
