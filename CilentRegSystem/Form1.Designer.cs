@@ -64,6 +64,8 @@
             this.deleteBtn = new System.Windows.Forms.Button();
             this.addGroupBox = new System.Windows.Forms.GroupBox();
             this.editGroupBox = new System.Windows.Forms.GroupBox();
+            this.idEditTBox = new System.Windows.Forms.TextBox();
+            this.IDEditLbl = new System.Windows.Forms.Label();
             this.fNameEditTBox = new System.Windows.Forms.TextBox();
             this.closeEditBtn = new System.Windows.Forms.Button();
             this.editEditButton = new System.Windows.Forms.Button();
@@ -76,8 +78,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.addressEditTBox = new System.Windows.Forms.TextBox();
             this.lNameEditTBox = new System.Windows.Forms.TextBox();
-            this.IDEditLbl = new System.Windows.Forms.Label();
-            this.idEditTBox = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
@@ -382,12 +383,13 @@
             this.addGroupBox.Controls.Add(this.lNameTBox);
             this.addGroupBox.Location = new System.Drawing.Point(757, 22);
             this.addGroupBox.Name = "addGroupBox";
-            this.addGroupBox.Size = new System.Drawing.Size(308, 272);
+            this.addGroupBox.Size = new System.Drawing.Size(283, 272);
             this.addGroupBox.TabIndex = 18;
             this.addGroupBox.TabStop = false;
             // 
             // editGroupBox
             // 
+            this.editGroupBox.Controls.Add(this.label6);
             this.editGroupBox.Controls.Add(this.idEditTBox);
             this.editGroupBox.Controls.Add(this.IDEditLbl);
             this.editGroupBox.Controls.Add(this.fNameEditTBox);
@@ -404,21 +406,37 @@
             this.editGroupBox.Controls.Add(this.lNameEditTBox);
             this.editGroupBox.Location = new System.Drawing.Point(757, 12);
             this.editGroupBox.Name = "editGroupBox";
-            this.editGroupBox.Size = new System.Drawing.Size(308, 322);
+            this.editGroupBox.Size = new System.Drawing.Size(283, 359);
             this.editGroupBox.TabIndex = 19;
             this.editGroupBox.TabStop = false;
             this.editGroupBox.Visible = false;
             // 
+            // idEditTBox
+            // 
+            this.idEditTBox.Location = new System.Drawing.Point(145, 32);
+            this.idEditTBox.Name = "idEditTBox";
+            this.idEditTBox.Size = new System.Drawing.Size(100, 26);
+            this.idEditTBox.TabIndex = 19;
+            // 
+            // IDEditLbl
+            // 
+            this.IDEditLbl.AutoSize = true;
+            this.IDEditLbl.Location = new System.Drawing.Point(58, 32);
+            this.IDEditLbl.Name = "IDEditLbl";
+            this.IDEditLbl.Size = new System.Drawing.Size(70, 20);
+            this.IDEditLbl.TabIndex = 18;
+            this.IDEditLbl.Text = "Client ID";
+            // 
             // fNameEditTBox
             // 
-            this.fNameEditTBox.Location = new System.Drawing.Point(142, 72);
+            this.fNameEditTBox.Location = new System.Drawing.Point(142, 114);
             this.fNameEditTBox.Name = "fNameEditTBox";
             this.fNameEditTBox.Size = new System.Drawing.Size(100, 26);
             this.fNameEditTBox.TabIndex = 4;
             // 
             // closeEditBtn
             // 
-            this.closeEditBtn.Location = new System.Drawing.Point(145, 272);
+            this.closeEditBtn.Location = new System.Drawing.Point(145, 314);
             this.closeEditBtn.Name = "closeEditBtn";
             this.closeEditBtn.Size = new System.Drawing.Size(75, 30);
             this.closeEditBtn.TabIndex = 17;
@@ -428,7 +446,7 @@
             // 
             // editEditButton
             // 
-            this.editEditButton.Location = new System.Drawing.Point(64, 272);
+            this.editEditButton.Location = new System.Drawing.Point(64, 314);
             this.editEditButton.Name = "editEditButton";
             this.editEditButton.Size = new System.Drawing.Size(75, 30);
             this.editEditButton.TabIndex = 16;
@@ -439,7 +457,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(42, 72);
+            this.label1.Location = new System.Drawing.Point(42, 114);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(86, 20);
             this.label1.TabIndex = 3;
@@ -448,7 +466,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(42, 112);
+            this.label2.Location = new System.Drawing.Point(42, 154);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(86, 20);
             this.label2.TabIndex = 6;
@@ -457,7 +475,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(60, 152);
+            this.label3.Location = new System.Drawing.Point(60, 194);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(68, 20);
             this.label3.TabIndex = 7;
@@ -465,7 +483,7 @@
             // 
             // emailEditTBox
             // 
-            this.emailEditTBox.Location = new System.Drawing.Point(142, 232);
+            this.emailEditTBox.Location = new System.Drawing.Point(142, 274);
             this.emailEditTBox.Name = "emailEditTBox";
             this.emailEditTBox.Size = new System.Drawing.Size(100, 26);
             this.emailEditTBox.TabIndex = 13;
@@ -473,7 +491,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(13, 192);
+            this.label4.Location = new System.Drawing.Point(13, 234);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(115, 20);
             this.label4.TabIndex = 8;
@@ -481,7 +499,7 @@
             // 
             // pNumEditTBox
             // 
-            this.pNumEditTBox.Location = new System.Drawing.Point(142, 192);
+            this.pNumEditTBox.Location = new System.Drawing.Point(142, 234);
             this.pNumEditTBox.Name = "pNumEditTBox";
             this.pNumEditTBox.Size = new System.Drawing.Size(100, 26);
             this.pNumEditTBox.TabIndex = 12;
@@ -489,7 +507,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(80, 232);
+            this.label5.Location = new System.Drawing.Point(80, 274);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(48, 20);
             this.label5.TabIndex = 9;
@@ -497,33 +515,27 @@
             // 
             // addressEditTBox
             // 
-            this.addressEditTBox.Location = new System.Drawing.Point(142, 152);
+            this.addressEditTBox.Location = new System.Drawing.Point(142, 194);
             this.addressEditTBox.Name = "addressEditTBox";
             this.addressEditTBox.Size = new System.Drawing.Size(100, 26);
             this.addressEditTBox.TabIndex = 11;
             // 
             // lNameEditTBox
             // 
-            this.lNameEditTBox.Location = new System.Drawing.Point(142, 112);
+            this.lNameEditTBox.Location = new System.Drawing.Point(142, 154);
             this.lNameEditTBox.Name = "lNameEditTBox";
             this.lNameEditTBox.Size = new System.Drawing.Size(100, 26);
             this.lNameEditTBox.TabIndex = 10;
             // 
-            // IDEditLbl
+            // label6
             // 
-            this.IDEditLbl.AutoSize = true;
-            this.IDEditLbl.Location = new System.Drawing.Point(102, 32);
-            this.IDEditLbl.Name = "IDEditLbl";
-            this.IDEditLbl.Size = new System.Drawing.Size(26, 20);
-            this.IDEditLbl.TabIndex = 18;
-            this.IDEditLbl.Text = "ID";
-            // 
-            // idEditTBox
-            // 
-            this.idEditTBox.Location = new System.Drawing.Point(142, 32);
-            this.idEditTBox.Name = "idEditTBox";
-            this.idEditTBox.Size = new System.Drawing.Size(100, 26);
-            this.idEditTBox.TabIndex = 19;
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(67, 81);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(153, 20);
+            this.label6.TabIndex = 20;
+            this.label6.Text = "-- New Information --";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // Form1
             // 
@@ -604,6 +616,7 @@
         private System.Windows.Forms.TextBox lNameEditTBox;
         private System.Windows.Forms.TextBox idEditTBox;
         private System.Windows.Forms.Label IDEditLbl;
+        private System.Windows.Forms.Label label6;
     }
 }
 

@@ -29,6 +29,7 @@ namespace CilentRegSystem
 
         private void LoadClients()
         {
+            FilePath.Text = connectionString;
             var clients = Client.LoadAllClients(connectionString);
             clientsBindingSource.DataSource = clients;
             ClientDataDisplay.DataSource = clientsBindingSource;
@@ -47,8 +48,8 @@ namespace CilentRegSystem
         private void Form1_Load(object sender, EventArgs e)
         {
             // TODO: This line of code loads data into the 'clientsDataSet.Client' table. You can move, or remove it, as needed.
-            this.clientTableAdapter.Fill(this.clientsDataSet.Client);
-            FilePath.Text = connectionString;
+            
+            
 
         }
 
