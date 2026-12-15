@@ -56,14 +56,13 @@
             this.addressTBox = new System.Windows.Forms.TextBox();
             this.pNumTBox = new System.Windows.Forms.TextBox();
             this.emailTBox = new System.Windows.Forms.TextBox();
-            this.clientTableAdapter = new CilentRegSystem.ClientsDataSetTableAdapters.ClientTableAdapter();
-            this.tableAdapterManager = new CilentRegSystem.ClientsDataSetTableAdapters.TableAdapterManager();
             this.FilePath = new System.Windows.Forms.Label();
             this.ClientDataDisplay = new System.Windows.Forms.DataGridView();
             this.editBtn = new System.Windows.Forms.Button();
             this.deleteBtn = new System.Windows.Forms.Button();
             this.addGroupBox = new System.Windows.Forms.GroupBox();
             this.editGroupBox = new System.Windows.Forms.GroupBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.idEditTBox = new System.Windows.Forms.TextBox();
             this.IDEditLbl = new System.Windows.Forms.Label();
             this.fNameEditTBox = new System.Windows.Forms.TextBox();
@@ -78,7 +77,6 @@
             this.label5 = new System.Windows.Forms.Label();
             this.addressEditTBox = new System.Windows.Forms.TextBox();
             this.lNameEditTBox = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
@@ -212,11 +210,10 @@
             this.clientBindingNavigatorSaveItem.Name = "clientBindingNavigatorSaveItem";
             this.clientBindingNavigatorSaveItem.Size = new System.Drawing.Size(34, 28);
             this.clientBindingNavigatorSaveItem.Text = "Save Data";
-            this.clientBindingNavigatorSaveItem.Click += new System.EventHandler(this.clientBindingNavigatorSaveItem_Click);
             // 
             // addBtn
             // 
-            this.addBtn.Location = new System.Drawing.Point(46, 225);
+            this.addBtn.Location = new System.Drawing.Point(24, 229);
             this.addBtn.Name = "addBtn";
             this.addBtn.Size = new System.Drawing.Size(75, 30);
             this.addBtn.TabIndex = 2;
@@ -314,16 +311,6 @@
             this.emailTBox.Size = new System.Drawing.Size(100, 26);
             this.emailTBox.TabIndex = 13;
             // 
-            // clientTableAdapter
-            // 
-            this.clientTableAdapter.ClearBeforeFill = true;
-            // 
-            // tableAdapterManager
-            // 
-            this.tableAdapterManager.BackupDataSetBeforeUpdate = false;
-            this.tableAdapterManager.ClientTableAdapter = this.clientTableAdapter;
-            this.tableAdapterManager.UpdateOrder = CilentRegSystem.ClientsDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
-            // 
             // FilePath
             // 
             this.FilePath.AutoSize = true;
@@ -348,7 +335,7 @@
             // 
             // editBtn
             // 
-            this.editBtn.Location = new System.Drawing.Point(127, 225);
+            this.editBtn.Location = new System.Drawing.Point(105, 229);
             this.editBtn.Name = "editBtn";
             this.editBtn.Size = new System.Drawing.Size(75, 30);
             this.editBtn.TabIndex = 16;
@@ -358,7 +345,7 @@
             // 
             // deleteBtn
             // 
-            this.deleteBtn.Location = new System.Drawing.Point(208, 225);
+            this.deleteBtn.Location = new System.Drawing.Point(186, 229);
             this.deleteBtn.Name = "deleteBtn";
             this.deleteBtn.Size = new System.Drawing.Size(75, 30);
             this.deleteBtn.TabIndex = 17;
@@ -410,6 +397,17 @@
             this.editGroupBox.TabIndex = 19;
             this.editGroupBox.TabStop = false;
             this.editGroupBox.Visible = false;
+            this.editGroupBox.Enter += new System.EventHandler(this.editGroupBox_Enter);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(67, 81);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(153, 20);
+            this.label6.TabIndex = 20;
+            this.label6.Text = "-- New Information --";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // idEditTBox
             // 
@@ -527,16 +525,6 @@
             this.lNameEditTBox.Size = new System.Drawing.Size(100, 26);
             this.lNameEditTBox.TabIndex = 10;
             // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(67, 81);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(153, 20);
-            this.label6.TabIndex = 20;
-            this.label6.Text = "-- New Information --";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -555,7 +543,6 @@
             this.clientBindingNavigator.ResumeLayout(false);
             this.clientBindingNavigator.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clientsDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClientDataDisplay)).EndInit();
             this.addGroupBox.ResumeLayout(false);
             this.addGroupBox.PerformLayout();
@@ -570,8 +557,6 @@
 
         private ClientsDataSet clientsDataSet;
         private System.Windows.Forms.BindingSource clientBindingSource;
-        private ClientsDataSetTableAdapters.ClientTableAdapter clientTableAdapter;
-        private ClientsDataSetTableAdapters.TableAdapterManager tableAdapterManager;
         private System.Windows.Forms.BindingNavigator clientBindingNavigator;
         private System.Windows.Forms.ToolStripLabel bindingNavigatorCountItem;
         private System.Windows.Forms.ToolStripButton bindingNavigatorDeleteItem;

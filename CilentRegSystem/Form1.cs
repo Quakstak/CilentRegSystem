@@ -35,16 +35,6 @@ namespace CilentRegSystem
             ClientDataDisplay.DataSource = clientsBindingSource;
         }
 
-
-
-        private void clientBindingNavigatorSaveItem_Click(object sender, EventArgs e)
-        {
-            this.Validate();
-            this.clientsBindingSource.EndEdit();
-            this.tableAdapterManager.UpdateAll(this.clientsDataSet);
-
-        }
-
         private void Form1_Load(object sender, EventArgs e)
         {
             // TODO: This line of code loads data into the 'clientsDataSet.Client' table. You can move, or remove it, as needed.
@@ -155,6 +145,11 @@ namespace CilentRegSystem
             {
                 MessageBox.Show("Client id not found. Please check the details and try again.", "Client Not Found");
             }
+        }
+
+        private void editGroupBox_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }
