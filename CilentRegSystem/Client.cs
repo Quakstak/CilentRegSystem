@@ -84,6 +84,18 @@ namespace CilentRegSystem
             }
         }
 
+        public static void CreateUpdateClient(string connectionString, Client client)
+        {
+            if (ClientExistsById(client.Id, connectionString))
+            {
+                UpdateClient(client, connectionString);
+            }
+            else
+            {
+                AddClient(client, connectionString);
+            }
+        }
+
         public static bool ClientExists(string firstName, string lastName, string address, string phone_number, string email, string connectionString)
         {
             using (var connection = new SqlConnection(connectionString))
@@ -136,6 +148,7 @@ namespace CilentRegSystem
                 connection.Open();
                 // Implement the logic to load all clients from the database
                 string selectQuery = "select Id, [First Name], [Last Name], Address, [Phone Number], Email, [Product Category] from Client";
+                int count = 0;
                 using (var command = new SqlCommand(selectQuery, connection))
                 using (var reader = command.ExecuteReader())
                 {

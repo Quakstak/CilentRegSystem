@@ -18,6 +18,100 @@ namespace CilentRegSystem
     {
         private readonly string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=" + System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Clients.mdf") + ";Integrated Security = True";
 
+        private string GetCSVData()
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string selectQuery = "SELECT * FROM Client";
+                using (var command = new SqlCommand(selectQuery, connection))
+                {
+                    using (var reader = command.ExecuteReader())
+                    {
+                        StringBuilder csvBuilder = new StringBuilder();
+                        // Write the header row
+                        for (int i = 0; i < reader.FieldCount; i++)
+                        {
+                            csvBuilder.Append(reader.GetName(i));
+                            if (i < reader.FieldCount - 1)
+                                csvBuilder.Append(",");
+                        }
+                        csvBuilder.AppendLine();
+                        // Write the data rows
+                        while (reader.Read())
+                        {
+                            for (int i = 0; i < reader.FieldCount; i++)
+                            {
+                                csvBuilder.Append(reader[i].ToString());
+                                if (i < reader.FieldCount - 1)
+                                    csvBuilder.Append(",");
+                            }
+                            csvBuilder.AppendLine();
+                        }
+                        return csvBuilder.ToString();
+                    }
+                }
+            }
+        }
+
+        private void ImportCSV(string filePath)
+        {
+            if (!System.IO.File.Exists(filePath))
+            {
+                MessageBox.Show("File not found: " + filePath);
+                return;
+            }
+            string csvData = System.IO.File.ReadAllText(filePath);
+            ClearDatabase();
+            GetDataFromCSV(csvData);
+            LoadClients();
+        }
+
+        private void GetDataFromCSV(string csvData)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string[] lines = csvData.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 1; i < lines.Length; i++) // Start from 1 to skip header
+                {
+                    string[] values = lines[i].Split(',');
+                    if (values.Length == 7)
+                    {
+                        var client = new Client(Convert.ToInt32(values[0]), values[1], values[2], values[3], values[4], values[5], values[6]);
+                        if (Client.ClientExistsById(client.Id, connectionString))
+                        {
+                            Client.UpdateClient(client, connectionString);
+                        }
+                        else
+                        {
+                            Client.AddClient(client, connectionString);
+                        }
+                    }
+                }
+            }
+        }
+
+        private string CreateCSVFile(string csvData)
+        {
+            string filePath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Clients.csv");
+            System.IO.File.WriteAllText(filePath, csvData);
+            return csvData;
+        }
+
+        private void ClearDatabase()
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string deleteQuery = "DELETE FROM Client";
+                using (var command = new SqlCommand(deleteQuery, connection))
+                {
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
         BindingSource clientsBindingSource = new BindingSource();
 
         public Client client;
@@ -161,6 +255,47 @@ namespace CilentRegSystem
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void importButton_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "CSV files (*.csv)|*.csv|TXT files (*.txt)|*.txt|All files (*.*)|*.*";
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string filePath = openFileDialog.FileName;
+                string fileType = System.IO.Path.GetExtension(filePath).ToLower();
+                if (fileType == ".csv")
+                {
+                    ImportCSV(filePath);
+                }
+                else if (fileType == ".txt")
+                {
+                    // Implement logic to import TXT files if needed
+                }
+                else
+                {
+                    MessageBox.Show("Unsupported file type. Please select a CSV or TXT file.");
+                }
+            }
+        }
+
+        private void exportButton_Click(object sender, EventArgs e)
+        {
+            if (exportFileType.Text == "CSV")
+            {
+                string csvData = GetCSVData();
+                FilePath.Text = csvData;
+                CreateCSVFile(csvData);
+            }
+            else if (exportFileType.Text == "TXT")
+            {
+
+            }
+            else
+            {
+                MessageBox.Show("Please select a valid file type.");
+            }
         }
     }
 }
