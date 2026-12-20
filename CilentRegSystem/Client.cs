@@ -48,6 +48,35 @@ namespace CilentRegSystem
             }
         }
 
+        public static void OverwriteClient(Client client, string connectionString)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                // Implement the logic to add the client to the database
+                using (var command = new SqlCommand("Set Identity_Insert Client ON;", connection))
+                {
+                    command.ExecuteNonQuery();
+                }
+                string insertQuery = "insert into Client (ID, [First Name], [Last Name], Address, [Phone Number], Email, [Product Category]) values (@Id, @FirstName, @LastName, @Address, @Phone_number, @Email, @Product_Category)";
+                using (var command = new SqlCommand(insertQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", client.Id);
+                    command.Parameters.AddWithValue("@FirstName", client.FirstName);
+                    command.Parameters.AddWithValue("@LastName", client.LastName);
+                    command.Parameters.AddWithValue("@Address", client.Address);
+                    command.Parameters.AddWithValue("@Phone_number", client.Phone_number);
+                    command.Parameters.AddWithValue("@Email", client.Email);
+                    command.Parameters.AddWithValue("@Product_Category", client.Product_Category);
+                    command.ExecuteNonQuery();
+                }
+                using (var command = new SqlCommand("Set Identity_Insert Client OFF;", connection))
+                {
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
         public static void RemoveClient(int clientId, string connectionString)
         {
             using (var connection = new SqlConnection(connectionString))

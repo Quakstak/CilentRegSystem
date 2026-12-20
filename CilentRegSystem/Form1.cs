@@ -79,14 +79,7 @@ namespace CilentRegSystem
                     if (values.Length == 7)
                     {
                         var client = new Client(Convert.ToInt32(values[0]), values[1], values[2], values[3], values[4], values[5], values[6]);
-                        if (Client.ClientExistsById(client.Id, connectionString))
-                        {
-                            Client.UpdateClient(client, connectionString);
-                        }
-                        else
-                        {
-                            Client.AddClient(client, connectionString);
-                        }
+                        Client.OverwriteClient(client, connectionString);
                     }
                 }
             }
