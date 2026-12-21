@@ -33,7 +33,6 @@
             this.clientBindingNavigator = new System.Windows.Forms.BindingNavigator(this.components);
             this.clientBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.bindingNavigatorCountItem = new System.Windows.Forms.ToolStripLabel();
-            this.bindingNavigatorDeleteItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorMoveFirstItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorMovePreviousItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorSeparator = new System.Windows.Forms.ToolStripSeparator();
@@ -42,7 +41,6 @@
             this.bindingNavigatorMoveNextItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorMoveLastItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.clientBindingNavigatorSaveItem = new System.Windows.Forms.ToolStripButton();
             this.addBtn = new System.Windows.Forms.Button();
             this.fNameLbl = new System.Windows.Forms.Label();
             this.fNameTBox = new System.Windows.Forms.TextBox();
@@ -80,9 +78,9 @@
             this.addressEditTBox = new System.Windows.Forms.TextBox();
             this.lNameEditTBox = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.importButton = new System.Windows.Forms.Button();
-            this.exportButton = new System.Windows.Forms.Button();
             this.exportFileType = new System.Windows.Forms.ComboBox();
+            this.exportButton = new System.Windows.Forms.Button();
+            this.importButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).BeginInit();
             this.clientBindingNavigator.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingSource)).BeginInit();
@@ -97,7 +95,7 @@
             this.clientBindingNavigator.AddNewItem = null;
             this.clientBindingNavigator.BindingSource = this.clientBindingSource;
             this.clientBindingNavigator.CountItem = this.bindingNavigatorCountItem;
-            this.clientBindingNavigator.DeleteItem = this.bindingNavigatorDeleteItem;
+            this.clientBindingNavigator.DeleteItem = null;
             this.clientBindingNavigator.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.clientBindingNavigator.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.bindingNavigatorMoveFirstItem,
@@ -108,9 +106,7 @@
             this.bindingNavigatorSeparator1,
             this.bindingNavigatorMoveNextItem,
             this.bindingNavigatorMoveLastItem,
-            this.bindingNavigatorSeparator2,
-            this.bindingNavigatorDeleteItem,
-            this.clientBindingNavigatorSaveItem});
+            this.bindingNavigatorSeparator2});
             this.clientBindingNavigator.Location = new System.Drawing.Point(0, 0);
             this.clientBindingNavigator.MoveFirstItem = this.bindingNavigatorMoveFirstItem;
             this.clientBindingNavigator.MoveLastItem = this.bindingNavigatorMoveLastItem;
@@ -132,15 +128,6 @@
             this.bindingNavigatorCountItem.Size = new System.Drawing.Size(54, 28);
             this.bindingNavigatorCountItem.Text = "of {0}";
             this.bindingNavigatorCountItem.ToolTipText = "Total number of items";
-            // 
-            // bindingNavigatorDeleteItem
-            // 
-            this.bindingNavigatorDeleteItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.bindingNavigatorDeleteItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorDeleteItem.Image")));
-            this.bindingNavigatorDeleteItem.Name = "bindingNavigatorDeleteItem";
-            this.bindingNavigatorDeleteItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorDeleteItem.Size = new System.Drawing.Size(34, 28);
-            this.bindingNavigatorDeleteItem.Text = "Delete";
             // 
             // bindingNavigatorMoveFirstItem
             // 
@@ -202,14 +189,6 @@
             // 
             this.bindingNavigatorSeparator2.Name = "bindingNavigatorSeparator2";
             this.bindingNavigatorSeparator2.Size = new System.Drawing.Size(6, 33);
-            // 
-            // clientBindingNavigatorSaveItem
-            // 
-            this.clientBindingNavigatorSaveItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.clientBindingNavigatorSaveItem.Image = ((System.Drawing.Image)(resources.GetObject("clientBindingNavigatorSaveItem.Image")));
-            this.clientBindingNavigatorSaveItem.Name = "clientBindingNavigatorSaveItem";
-            this.clientBindingNavigatorSaveItem.Size = new System.Drawing.Size(34, 28);
-            this.clientBindingNavigatorSaveItem.Text = "Save Data";
             // 
             // addBtn
             // 
@@ -386,7 +365,7 @@
             this.pCategoryComboBox.Name = "pCategoryComboBox";
             this.pCategoryComboBox.Size = new System.Drawing.Size(100, 28);
             this.pCategoryComboBox.TabIndex = 21;
-            this.pCategoryComboBox.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
+            
             // 
             // editGroupBox
             // 
@@ -414,7 +393,7 @@
             this.editGroupBox.TabStop = false;
             this.editGroupBox.Text = "Edit Existing Entry";
             this.editGroupBox.Visible = false;
-            this.editGroupBox.Enter += new System.EventHandler(this.editGroupBox_Enter);
+            
             // 
             // label8
             // 
@@ -573,15 +552,16 @@
             this.groupBox1.TabIndex = 20;
             this.groupBox1.TabStop = false;
             // 
-            // importButton
+            // exportFileType
             // 
-            this.importButton.Location = new System.Drawing.Point(17, 25);
-            this.importButton.Name = "importButton";
-            this.importButton.Size = new System.Drawing.Size(75, 30);
-            this.importButton.TabIndex = 25;
-            this.importButton.Text = "Import";
-            this.importButton.UseVisualStyleBackColor = true;
-            this.importButton.Click += new System.EventHandler(this.importButton_Click);
+            this.exportFileType.FormattingEnabled = true;
+            this.exportFileType.Items.AddRange(new object[] {
+            "CSV",
+            "TXT"});
+            this.exportFileType.Location = new System.Drawing.Point(179, 27);
+            this.exportFileType.Name = "exportFileType";
+            this.exportFileType.Size = new System.Drawing.Size(121, 28);
+            this.exportFileType.TabIndex = 27;
             // 
             // exportButton
             // 
@@ -593,16 +573,15 @@
             this.exportButton.UseVisualStyleBackColor = true;
             this.exportButton.Click += new System.EventHandler(this.exportButton_Click);
             // 
-            // exportFileType
+            // importButton
             // 
-            this.exportFileType.FormattingEnabled = true;
-            this.exportFileType.Items.AddRange(new object[] {
-            "CSV",
-            "TXT"});
-            this.exportFileType.Location = new System.Drawing.Point(179, 27);
-            this.exportFileType.Name = "exportFileType";
-            this.exportFileType.Size = new System.Drawing.Size(121, 28);
-            this.exportFileType.TabIndex = 27;
+            this.importButton.Location = new System.Drawing.Point(17, 25);
+            this.importButton.Name = "importButton";
+            this.importButton.Size = new System.Drawing.Size(75, 30);
+            this.importButton.TabIndex = 25;
+            this.importButton.Text = "Import";
+            this.importButton.UseVisualStyleBackColor = true;
+            this.importButton.Click += new System.EventHandler(this.importButton_Click);
             // 
             // Form1
             // 
@@ -617,7 +596,6 @@
             this.Controls.Add(this.clientBindingNavigator);
             this.Name = "Form1";
             this.Text = "Form1";
-            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.clientBindingNavigator)).EndInit();
             this.clientBindingNavigator.ResumeLayout(false);
             this.clientBindingNavigator.PerformLayout();
@@ -638,7 +616,6 @@
         private System.Windows.Forms.BindingSource clientBindingSource;
         private System.Windows.Forms.BindingNavigator clientBindingNavigator;
         private System.Windows.Forms.ToolStripLabel bindingNavigatorCountItem;
-        private System.Windows.Forms.ToolStripButton bindingNavigatorDeleteItem;
         private System.Windows.Forms.ToolStripButton bindingNavigatorMoveFirstItem;
         private System.Windows.Forms.ToolStripButton bindingNavigatorMovePreviousItem;
         private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator;
@@ -647,7 +624,6 @@
         private System.Windows.Forms.ToolStripButton bindingNavigatorMoveNextItem;
         private System.Windows.Forms.ToolStripButton bindingNavigatorMoveLastItem;
         private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator2;
-        private System.Windows.Forms.ToolStripButton clientBindingNavigatorSaveItem;
         private System.Windows.Forms.Button addBtn;
         private System.Windows.Forms.Label fNameLbl;
         private System.Windows.Forms.TextBox fNameTBox;
